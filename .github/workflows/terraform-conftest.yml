@@ -30,6 +30,10 @@ jobs:
       - name: Terraform Init
         run: terraform init
 
+      - name: Select dev workspace
+        run: |
+        terraform workspace select dev || terraform workspace new dev
+
       - name: Terraform Plan
         run: terraform plan -out=tfplan
 
