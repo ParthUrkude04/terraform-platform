@@ -1,0 +1,45 @@
+name: Module Compliance Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  compliance-check:
+    name: Terraform Module Compliance
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        module:
+          - compute
+          - networking
+          - storage
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check required files
+        run: |
+          test -f modules/${{ matrix.module }}/main.tf
+          test -f modules/${{ matrix.module }}/variables.tf
+          test -f modules/${{ matrix.module }}/outputs.tf
+          test -f modules/${{ matrix.module }}/README.md
+
+      - name: Terraform Format Check
+        working-directory: modules/${{ matrix.module }}
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init
+        working-directory: modules/${{ matrix.module }}
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        working-directory: modules/${{ matrix.module }}
+        run: terraform validate
