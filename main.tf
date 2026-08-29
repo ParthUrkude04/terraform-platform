@@ -68,7 +68,7 @@ module "networking" {
 # ---------------------------------------------------------
 # Compute Module
 # ---------------------------------------------------------
-
+# Testing Terraform policy CI workflow
 module "compute" {
   source = "./modules/compute"
 
