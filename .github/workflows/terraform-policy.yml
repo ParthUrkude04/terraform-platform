@@ -19,18 +19,13 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
-      - name: Setup Conftest
-        uses: instrumenta/conftest-action@v0.1.0
-
-      - name: Setup AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
-
-      - name: Verify AWS credentials
-        run: aws sts get-caller-identity
+      - name: Install Conftest
+        run: |
+          CONFTES_VERSION=0.68.2
+          curl -L https://github.com/open-policy-agent/conftest/releases/download/v${CONFTES_VERSION}/conftest_${CONFTES_VERSION}_Linux_x86_64.tar.gz -o conftest.tar.gz
+          tar -xzf conftest.tar.gz
+          sudo mv conftest /usr/local/bin/conftest
+          conftest --version
 
       - name: Terraform Init
         run: terraform init
