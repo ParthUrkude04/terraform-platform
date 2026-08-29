@@ -1,0 +1,20 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.fixed_rds",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "fixed_rds",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "deletion_protection": true,
+          "tags": {
+            "Environment": "production"
+          }
+        }
+      }
+    }
+  ]
+}

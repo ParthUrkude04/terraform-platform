@@ -1,0 +1,25 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "aws_security_group_rule.bad_ssh",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "bad_ssh",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "type": "ingress",
+          "cidr_blocks": [
+            "13.201.2.220/32"
+          ],
+          "from_port": 22,
+          "to_port": 22,
+          "protocol": "tcp"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "aws_instance.bad_tag_instance",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "bad_tag_instance",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "instance_type": "t3.micro",
+          "tags": {
+            "Name": "bad-instance"
+          }
+        }
+      }
+    }
+  ]
+}
